@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Asset Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════ -->
+<div id="login-screen">
+    <div class="login-card">
+        <div class="login-logo">Asset<span>Stack</span></div>
+        <div class="login-subtitle">Admin Control Panel</div>
+
+        <div class="login-title">Welcome back</div>
+        <div class="login-desc">Sign in with your Firebase account to manage the live asset feed.</div>
+
+        <div class="login-field">
+            <label>Email Address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="login-field">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button class="btn-login" id="login-btn">Sign In →</button>
+        <div class="login-error" id="login-error"></div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     DASHBOARD (shown after auth)
+═══════════════════════════════════════ -->
+<div id="dashboard">
+
+    <nav>
+        <a href="index.html" class="logo">Asset<span>Stack</span></a>
+        <div class="nav-right">
+            <span class="nav-badge">● Live</span>
+            <div class="nav-user">
+                <span class="nav-user-dot"></span>
+                <span id="nav-email">admin</span>
+            </div>
+            <button class="btn-signout" onclick="signOutAdmin()">Sign Out</button>
+        </div>
+    </nav>
+
+    <div class="admin-wrap">
+
+        <!-- STATS ROW -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div>
+                    <div class="stat-val blue" id="total-count">—</div>
+                    <div class="stat-lbl">Total Assets</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🗂️</div>
+                <div>
+                    <div class="stat-val yellow" id="cat-count">—</div>
+                    <div class="stat-lbl">Categories</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div>
+                    <div class="stat-val green" id="fin-count">—</div>
+                    <div class="stat-lbl">Finance</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚙️</div>
+                <div>
+                    <div class="stat-val red" id="tech-count">—</div>
+                    <div class="stat-lbl">Tech</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN GRID -->
+        <div class="grid-2">
+
+            <!-- LEFT: DEPLOY / EDIT FORM -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        Deploy Asset
+                        <span class="badge" id="form-badge">New</span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Asset Name *</label>
+                    <input type="text" id="pName" placeholder="e.g. Notion Pro, Hostinger Business">
+                </div>
+
+                <div class="field">
+                    <label>Category *</label>
+                    <select id="pCategory">
+                        <option value="Financial Utility">💰 Financial Utility</option>
+                        <option value="Tech Stack">⚙️ Tech Stack</option>
+                        <option value="Marketing Tool">📣 Marketing Tool</option>
+                        <option value="Bounty">🎯 Bounty</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>ROI Analysis / Description</label>
+                    <textarea id="pDesc" placeholder="Explain the value, use case, and why it's worth the investment…"></textarea>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label>Price</label>
+                        <input type="text" id="pPrice" placeholder="Free / $29/mo">
+                    </div>
+                    <div class="field">
+                        <label>Affiliate Link *</label>
+                        <input type="url" id="pLink" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Product Image URL</label>
+                    <input type="url" id="pImage" placeholder="https://example.com/image.jpg">
+                    <div class="img-preview" id="img-preview">Image preview will appear here</div>
+                </div>
+
+                <button class="btn-deploy" id="pushBtn">⚡ Deploy to Live Feed</button>
+                <button class="btn-cancel" id="cancel-btn">✕ Cancel Edit</button>
+            </div>
+
+            <!-- RIGHT: LIVE ASSETS LIST -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        Live Assets
+                        <span class="badge green" id="live-badge">Feed Active</span>
+                    </div>
+                </div>
+                <input type="text" class="list-search" id="list-search" placeholder="Search assets…">
+                <div class="asset-list" id="asset-list">
+                    <div class="empty-list">Loading live feed…</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
