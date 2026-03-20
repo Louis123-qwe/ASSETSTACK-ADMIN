@@ -296,3 +296,20 @@ nav {
     box-shadow:var(--shadow);
 }
 .toast.show { transform:translateY(0); opacity:1; }
+
+/* ── ADMIN STAR RATING ── */
+.admin-stars {
+    display: flex; gap: 6px; margin-top: 4px;
+}
+.astar {
+    font-size: 28px; color: var(--border);
+    cursor: pointer; transition: color 0.15s, transform 0.15s;
+    user-select: none;
+}
+.astar:hover { color: #f59e0b; transform: scale(1.15); }
+.astar.filled { color: #f59e0b; }
+
+/* show rating in asset list */
+.asset-rating { display: flex; gap: 2px; margin-top: 3px; }
+.asset-rating .s { font-size: 11px; color: var(--faint); }
+.asset-rating .s.on { color: #f59e0b; }
