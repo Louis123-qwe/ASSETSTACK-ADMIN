@@ -136,6 +136,18 @@
                     <div class="img-preview" id="img-preview">Image preview will appear here</div>
                 </div>
 
+                <div class="field">
+                    <label>Default Rating <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(your expert score — visitors can also rate)</span></label>
+                    <div class="admin-stars" id="admin-stars">
+                        <span class="astar" data-val="1" onclick="setAdminRating(1)">★</span>
+                        <span class="astar" data-val="2" onclick="setAdminRating(2)">★</span>
+                        <span class="astar" data-val="3" onclick="setAdminRating(3)">★</span>
+                        <span class="astar" data-val="4" onclick="setAdminRating(4)">★</span>
+                        <span class="astar" data-val="5" onclick="setAdminRating(5)">★</span>
+                    </div>
+                    <input type="hidden" id="pRating" value="0">
+                </div>
+
                 <button class="btn-deploy" id="pushBtn">⚡ Deploy to Live Feed</button>
                 <button class="btn-cancel" id="cancel-btn">✕ Cancel Edit</button>
             </div>
