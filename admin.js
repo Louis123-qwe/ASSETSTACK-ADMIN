@@ -24,6 +24,18 @@ const app  = initializeApp(firebaseConfig);
 const db   = getDatabase(app);
 const auth = getAuth(app);
 
+
+// ── Admin star rating picker ──
+let adminRatingValue = 0;
+
+window.setAdminRating = (val) => {
+    adminRatingValue = val;
+    document.getElementById('pRating').value = val;
+    document.querySelectorAll('.astar').forEach((s, i) => {
+        s.classList.toggle('filled', i < val);
+    });
+};
+
 // ── DOM ──
 const loginScreen  = document.getElementById('login-screen');
 const dashboard    = document.getElementById('dashboard');
@@ -156,6 +168,10 @@ function renderList(assets) {
                 <div class="asset-meta">
                     ${a.price} · <span class="asset-cat">${a.category}</span>
                 </div>
+                <div class="asset-rating">
+                    ${[1,2,3,4,5].map(i => `<span class="s ${(a.ratingSum && a.ratingCount && Math.round(a.ratingSum/a.ratingCount) >= i) ? 'on' : ''}">${'★'}</span>`).join('')}
+                    ${a.ratingCount ? `<span style="font-size:10px;color:var(--muted);margin-left:4px;">(${a.ratingCount} vote${a.ratingCount>1?'s':''})</span>` : ''}
+                </div>
             </div>
             <div class="asset-btns">
                 <button class="btn-edit" onclick="editAsset('${a.id}')">Edit</button>
@@ -186,6 +202,7 @@ pushBtn.addEventListener('click', async () => {
     const price       = document.getElementById('pPrice').value.trim() || 'Free';
     const link        = document.getElementById('pLink').value.trim();
     const image       = document.getElementById('pImage').value.trim();
+    const rating      = parseInt(document.getElementById('pRating').value) || 0;
 
     if (!name || !link) {
         showToast('⚠️ Asset Name and Link are required.');
@@ -200,6 +217,9 @@ pushBtn.addEventListener('click', async () => {
 
     const payload = { name, category, description, price, link, timestamp: Date.now() };
     if (image) payload.image = image;
+    payload.defaultRating = rating;
+    payload.ratingSum   = rating;
+    payload.ratingCount = rating > 0 ? 1 : 0;
 
     try {
         if (editingId) {
@@ -234,6 +254,7 @@ window.editAsset = (id) => {
     document.getElementById('pPrice').value    = a.price       || '';
     document.getElementById('pLink').value     = a.link        || '';
     document.getElementById('pImage').value    = a.image       || '';
+    window.setAdminRating(a.defaultRating || 0);
 
     const preview = document.getElementById('img-preview');
     preview.innerHTML = a.image
@@ -290,6 +311,9 @@ function clearForm() {
         document.getElementById(id).value = '';
     });
     document.getElementById('img-preview').innerHTML = 'Image preview will appear here';
+    adminRatingValue = 0;
+    document.getElementById('pRating').value = 0;
+    document.querySelectorAll('.astar').forEach(s => s.classList.remove('filled'));
 }
 
 function showToast(msg) {
