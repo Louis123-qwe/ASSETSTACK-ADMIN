@@ -172,6 +172,9 @@ function renderList(assets) {
                     ${[1,2,3,4,5].map(i => `<span class="s ${(a.ratingSum && a.ratingCount && Math.round(a.ratingSum/a.ratingCount) >= i) ? 'on' : ''}">${'★'}</span>`).join('')}
                     ${a.ratingCount ? `<span style="font-size:10px;color:var(--muted);margin-left:4px;">(${a.ratingCount} vote${a.ratingCount>1?'s':''})</span>` : ''}
                 </div>
+                <div style="font-size:10px;color:var(--muted);margin-top:4px;">
+                    👁 ${a.clicks||0} clicks · 📊 ${a.modalOpens||0} views
+                </div>
             </div>
             <div class="asset-btns">
                 <button class="btn-edit" onclick="editAsset('${a.id}')">Edit</button>
@@ -321,3 +324,4 @@ function showToast(msg) {
     t.textContent = msg; t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 3200);
 }
+  
